@@ -116,6 +116,24 @@ namespace PraktikumADO
         {
 
         }
+
+        private void button5_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                Koneksi();
+                conn.Open();
+
+                string query = "SELECT COUNT(*) FROM Dosen";
+                cmd = new SqlCommand(query, conn);
+
+                // Mengambil nilai tunggal dan menampilkannya
+                int jumlah = (int)cmd.ExecuteScalar();
+                MessageBox.Show("Jumlah Dosen: " + jumlah.ToString());
+
+                conn.Close();
+            }
+        }
     }
 
     
