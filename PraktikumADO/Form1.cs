@@ -138,6 +138,27 @@ namespace PraktikumADO
                 MessageBox.Show("Error: " + ex.Message);
             }
         }
+
+        private void button6_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                Koneksi();
+                conn.Open();
+
+                string query = "UPDATE MataKuliah SET SKS = 4 WHERE KodeMK = 'IF210101'";
+                cmd = new SqlCommand(query, conn);
+
+                int hasil = cmd.ExecuteNonQuery();
+
+                if (hasil > 0)
+                    MessageBox.Show("Data berhasil diupdate!");
+                else
+                    MessageBox.Show("Data tidak ditemukan atau tidak ada perubahan.");
+
+                conn.Close();
+            }
+        }
     }
 
     
