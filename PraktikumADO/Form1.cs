@@ -56,7 +56,7 @@ namespace PraktikumADO
 
                 int jumlah = (int)cmd.ExecuteScalar();
 
-                txtHasil.Text = jumlah.ToString();
+                textBox1.Text = jumlah.ToString();
 
                 conn.Close();
             }
@@ -79,7 +79,7 @@ namespace PraktikumADO
 
                 int jumlah = (int)cmd.ExecuteScalar();
 
-                txtHasil.Text = jumlah.ToString();
+                textBox1.Text = jumlah.ToString();
 
                 conn.Close();
             }
@@ -110,6 +110,11 @@ namespace PraktikumADO
             {
                 MessageBox.Show(ex.Message);
             }
+        }
+
+        private void label1_Click(object sender, EventArgs e)
+        {
+
         }
     }
 
