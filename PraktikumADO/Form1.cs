@@ -181,6 +181,11 @@ namespace PraktikumADO
 
                 conn.Close();
             }
+            catch (Exception ex)
+            {
+                // Biasanya error muncul jika KodeMK 'MI01' sudah ada (Primary Key)
+                MessageBox.Show("Error: " + ex.Message);
+            }
         }
     }
 
